@@ -1,9 +1,17 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { test, expect, vi } from 'vitest';
 import App from './App';
+import axios from 'axios';
 
-test('renders learn react link', () => {
+vi.mock('axios', () => ({
+    __esModule: true,
+    default: Object.assign(vi.fn().mockResolvedValue({ status: 200, data: { coordinator: { enabledProtocols: [] } } }), {
+        defaults: { headers: { post: {} } },
+    }),
+}));
+
+test('renders the app', () => {
     render(<App />);
-    const linkElement = screen.getByText(/learn react/i);
-    expect(linkElement).toBeInTheDocument();
+    expect(screen.getByText('ControllerInfo')).toBeInTheDocument();
 });
