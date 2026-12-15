@@ -5,9 +5,9 @@ name: Node.js CI
 
 on:
     push:
-        branches: ['develop', 'feature/**']
+        branches: ['main','develop', 'feature/**']
     pull_request:
-        branches: ['develop']
+        branches: ['main','develop']
 defaults:
     run:
         working-directory: ./
@@ -33,7 +33,7 @@ jobs:
             - name: 🚀 Use Node.js
               uses: actions/setup-node@v3
               with:
-                  node-version: 20
+                  node-version: 26
                   cache: pnpm
                   cache-dependency-path: './package-lock.json'
 
