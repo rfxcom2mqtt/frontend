@@ -3,7 +3,18 @@ import config from './config';
 
 // Configure axios defaults
 axios.defaults.headers.post['Access-Control-Allow-Origin'] = '*';
-axios.defaults.baseURL = config.publicPath + config.basePath + '/api';
+
+// Build the API base URL from the public path and the sub-path base path.
+// Avoid appending the base path twice when publicPath already ends with it
+// (e.g. both are set to the same proxy prefix such as /rfxcom), which would
+// otherwise produce a doubled prefix (/rfxcom/rfxcom/api) and 404.
+const basePath = (config.basePath || '').replace(/^\/+/, '').replace(/\/+$/, '');
+const publicPath = (config.publicPath || '').replace(/\/+$/, '');
+const pathPart = basePath ? `/${basePath}` : '';
+const prefix = basePath && publicPath.endsWith(pathPart)
+  ? publicPath
+  : publicPath + pathPart;
+axios.defaults.baseURL = prefix + '/api';
 
 // Set reasonable timeout
 axios.defaults.timeout = 10000; // 10 seconds

@@ -1,6 +1,6 @@
 {
   "name": "@rfxcom2mqtt/frontend",
-  "version": "0.2.2-b1",
+  "version": "0.2.2-b2",
   "private": false,
   "dependencies": {
     "@emotion/react": "^11.11.3",
